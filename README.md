@@ -21,25 +21,16 @@ php -S localhost:8080
 
 **Database Configuration:**
 
-The portal uses these default database credentials (can be overridden with environment variables):
-
-```bash
-DB_HOST=127.0.0.1
-DB_USER=rafacruz
-DB_PASS=Ricky072701
-DB_NAME=mlb_impact
-```
-
-To use different credentials, set environment variables before starting the server:
+Set database credentials through environment variables before starting the server:
 
 ```bash
 export MLB_DB_HOST=127.0.0.1
-export MLB_DB_USER=root
-export MLB_DB_PASS=Ricky072701
+export MLB_DB_USER=your_user
+export MLB_DB_PASS=your_password
 export MLB_DB_NAME=mlb_impact
 ```
 
-**Note:** The user can be `root` with the same password for full privileges.
+Use a database account with only the permissions the portal needs.
 
 ### Portal Features (L1-L13 Compliant)
 
@@ -152,7 +143,7 @@ The project includes a **Diamond UI** - a Fenway-inspired, interactive baseball 
    ```
 
 3. **Configure database connection:**
-   
+
    Copy the example config and update with your MySQL credentials:
    ```bash
    cp app/config.example.php app/config.php
@@ -163,16 +154,16 @@ The project includes a **Diamond UI** - a Fenway-inspired, interactive baseball 
    ```bash
    # Create MySQL database
    mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS mlb;"
-   mysql -u root -p -e "CREATE USER IF NOT EXISTS 'mlbuser'@'localhost' IDENTIFIED BY 'mlbpass';"
+   mysql -u root -p -e "CREATE USER IF NOT EXISTS 'mlbuser'@'localhost' IDENTIFIED BY 'your_password';"
    mysql -u root -p -e "GRANT ALL PRIVILEGES ON mlb.* TO 'mlbuser'@'localhost';"
-   
+
    # Download data sources
    ./scripts/download_lahman_sabr.sh
    ./scripts/download_retrosheet.sh
    ./scripts/download_bref_war.sh
-   
+
    # Load data into MySQL
-   ./scripts/load_mysql.sh mlb mlbuser mlbpass localhost 3306
+   ./scripts/load_mysql.sh mlb mlbuser your_password localhost 3306
    ```
 
 ### Running the ETL Pipeline
@@ -188,7 +179,7 @@ The automated pipeline downloads data from SABR Lahman, Retrosheet, and Baseball
 ./scripts/download_bref_war.sh
 
 # Load into MySQL
-./scripts/load_mysql.sh mlb mlbuser mlbpass localhost 3306
+./scripts/load_mysql.sh mlb mlbuser your_password localhost 3306
 ```
 
 **What the pipeline does:**
@@ -213,7 +204,7 @@ You can also run individual components:
 ./scripts/download_bref_war.sh
 
 # Load data into MySQL
-./scripts/load_mysql.sh mlb mlbuser mlbpass localhost 3306
+./scripts/load_mysql.sh mlb mlbuser your_password localhost 3306
 ```
 
 #### Option 3: Legacy Polars ETL
@@ -237,7 +228,7 @@ python mlb_metrics_polars.py --input ./raw_data --output ../mlb_out
    ```bash
    # Copy the example environment file
    cp .env.example .env
-   
+
    # Edit .env with your MySQL credentials
    # Update MLB_DB_HOST, MLB_DB_PORT, MLB_DB_NAME, MLB_DB_USER, MLB_DB_PASS
    nano .env
@@ -247,7 +238,7 @@ python mlb_metrics_polars.py --input ./raw_data --output ../mlb_out
    ```bash
    # From the project root directory
    php -S localhost:8080 -t public
-   
+
    # Or from the public directory
    cd public
    php -S localhost:8080
@@ -502,7 +493,7 @@ The project includes a **unified data warehouse (dw) schema** that merges Lahman
 ./scripts/download_bref_war.sh
 
 # Load into MySQL database
-./scripts/load_mysql.sh mlb mlbuser mlbpass localhost 3306
+./scripts/load_mysql.sh mlb mlbuser your_password localhost 3306
 ```
 
 ## Site Layout
@@ -520,10 +511,10 @@ All API endpoints return JSON responses:
 
 - **`/api/composition.php`**: Team composition statistics
   - Parameters: `year`, `team`
-  
+
 - **`/api/awards_index.php`**: Awards data for foreign players
   - Parameters: `year`, `country`, `award_type`
-  
+
 - **`/api/leaders_index.php`**: Statistical leaders
   - Parameters: `year`, `country`, `category`, `limit`
 
@@ -603,7 +594,7 @@ Database settings are configured in `app/config.php`:
 - `DB_HOST`: Database host (default: localhost)
 - `DB_NAME`: Database name (default: mlb)
 - `DB_USER`: Database user (default: mlbuser)
-- `DB_PASS`: Database password (default: mlbpass)
+- `DB_PASS`: Database password, configured locally
 - `DB_PORT`: Database port (default: 3306)
 
 ## Technologies Used
@@ -625,3 +616,9 @@ MIT License - See LICENSE file for details
 ## Contact
 
 Rafael Cruz - CS437 MLB Global Era Project
+
+## Foreign-Born vs. U.S.-Born Analysis
+
+The original analysis compares career batting and pitching statistics, MVP and All-Star selections, key performance indicators, and notable players. Its findings include a 28.5% foreign-born share of MLB rosters in 2024, 42% of MVP awards over the prior 20 years going to foreign-born players, higher average WAR among international players, and representation from more than 20 countries. Statistics cover 2000–2024 and are compiled from official MLB records and baseball analytics sources.
+
+The original static analysis page is available as `index.html` at the repository root and can be opened in a modern browser.
