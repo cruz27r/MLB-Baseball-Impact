@@ -1,0 +1,96 @@
+# CS437 MLB Global Era - Git Ignore File
+
+# Output directory
+mlb_out/
+
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+venv/
+ENV/
+env/
+.venv
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment variables
+.env
+.env.local
+app/config.php
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# OS generated files
+Thumbs.db
+.DS_Store
+
+# PHP
+vendor/
+composer.phar
+composer.lock
+
+# Node modules (if JavaScript dependencies are added later)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Data files (except sample/seed data)
+*.csv
+*.zip
+*.md5
+data/
+raw_data/
+mlb_data/
+*.pyc
+mainfiles/
+etl/fetch_sources(1).py
+
+# Keep README files in ignored directories
+!data/README.md
+!raw_data/README.md
+
+# Build artifacts
+*.min.js
+*.min.css
